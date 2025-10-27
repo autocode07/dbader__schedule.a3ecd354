@@ -390,6 +390,7 @@ class Job:
         return self.weeks
 
     @property
+    @property
     def tuesday(self):
         if self.interval != 1:
             raise IntervalError(
