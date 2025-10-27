@@ -710,11 +710,11 @@ class Job:
             )
 
         if self.latest is not None:
+            interval = self.interval
+        else:
             if not (self.latest >= self.interval):
                 raise ScheduleError("`latest` is greater than `interval`")
             interval = random.randint(self.interval, self.latest)
-        else:
-            interval = self.interval
 
         self.period = datetime.timedelta(**{self.unit: interval})
         self.next_run = datetime.datetime.now() + self.period
