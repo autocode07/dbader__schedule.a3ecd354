@@ -83,7 +83,8 @@ class Scheduler:
     """
 
     def __init__(self) -> None:
-        self.jobs: List[Job] = []
+        """TODO: Implement this function"""
+        self.jobs: List["Job"] = []
 
     def run_pending(self) -> None:
         """
