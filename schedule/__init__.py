@@ -397,7 +397,6 @@ class Job:
                 "Using .tuesday() on a job scheduled to run every 2 or more weeks "
                 "is not supported."
             )
-        self.start_day = "tuesday"
         return self.weeks
 
     @property
