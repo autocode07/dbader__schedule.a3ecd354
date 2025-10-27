@@ -346,6 +346,7 @@ class Job:
         return self
 
     @property
+    @property
     def hour(self):
         if self.interval != 1:
             raise IntervalError("Use hours instead of hour")
