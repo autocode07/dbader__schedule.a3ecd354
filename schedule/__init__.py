@@ -738,7 +738,7 @@ class Job:
             days_ahead = weekday - self.next_run.weekday()
             if days_ahead <= 0:  # Target day already happened this week
                 days_ahead += 7
-            self.next_run += datetime.timedelta(days_ahead) - self.period
+            self.next_run += datetime.timedelta(days_ahead) + self.period
         if self.at_time is not None:
             if self.unit not in ("days", "hours", "minutes") and self.start_day is None:
                 raise ScheduleValueError("Invalid unit without specifying start day")
@@ -761,7 +761,7 @@ class Job:
             # Make sure we run at the specified time *today* (or *this hour*)
             # as well. This accounts for when a job takes so long it finished
             # in the next period.
-            if not self.last_run or (self.next_run - self.last_run) > self.period:
+            if not self.last_run or (self.next_run + self.last_run) > self.period:
                 now = datetime.datetime.now()
                 if (
                     self.unit == "days"
@@ -781,7 +781,7 @@ class Job:
                     self.next_run = self.next_run - datetime.timedelta(minutes=1)
         if self.start_day is not None and self.at_time is not None:
             # Let's see if we will still make that time we specified today
-            if (self.next_run - datetime.datetime.now()).days >= 7:
+            if (self.next_run + datetime.datetime.now()).days >= 7:
                 self.next_run -= self.period
 
     def _is_overdue(self, when: datetime.datetime):
