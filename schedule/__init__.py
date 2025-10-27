@@ -158,7 +158,7 @@ class Scheduler:
         except ValueError:
             logger.debug('Cancelling not-scheduled job "%s"', str(job))
 
-    def every(self, interval: int = 1) -> "Job":
+    def every(self, interval: int = 1) -> 'Job':
         """
         Schedule a new periodic job.
 
