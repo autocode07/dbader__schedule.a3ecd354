@@ -131,7 +131,7 @@ class Scheduler:
         else:
             return [job for job in self.jobs if tag in job.tags]
 
-    def clear(self, tag: Optional[Hashable] = None) -> None:
+    def clear(self, tag: Optional[Hashable]=None) ->None:
         """
         Deletes scheduled jobs marked with the given tag, or all jobs
         if tag is omitted.
@@ -140,11 +140,9 @@ class Scheduler:
                     jobs to delete
         """
         if tag is None:
-            logger.debug("Deleting *all* jobs")
-            del self.jobs[:]
+            self.jobs[:] = []
         else:
-            logger.debug('Deleting all jobs tagged "%s"', tag)
-            self.jobs[:] = (job for job in self.jobs if tag not in job.tags)
+            self.jobs[:] = [job for job in self.jobs if tag not in job.tags]
 
     def cancel_job(self, job: "Job") -> None:
         """
