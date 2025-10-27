@@ -374,8 +374,24 @@ class Job:
         return self.weeks
 
     @property
-    def weeks(self):
-        self.unit = "weeks"
+    @property
+    def seconds(self):
+        self.unit = "seconds"
+        return self
+
+    @property
+    def minutes(self):
+        self.unit = "minutes"
+        return self
+
+    @property
+    def hours(self):
+        self.unit = "hours"
+        return self
+
+    @property
+    def days(self):
+        self.unit = "days"
         return self
 
     @property
